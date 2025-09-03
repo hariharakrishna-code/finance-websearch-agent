@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+        }
+        header {
+            background-color: #4CAF50;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 2em;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>SmartHub</header>
+    <div class="container">
+        <div class="form-container">
+            <input type="text" id="question" placeholder="Enter your question..." />
+            <button onclick="submitQuestion()">Submit</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function submitQuestion() {
+            const question = document.getElementById('question').value;
+            if (question.trim() === '') {
+                alert('Please enter a question.');
+                return;
+            }
+
+            document.getElementById('result').innerHTML = 'Processing your question...';
+
+            fetch('/process_question', {
+                method: 'POST',
+                body: JSON.stringify({question: question}),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerHTML = data.response;
+            });
+        }
+    </script>
+</body>
+</html>
+
